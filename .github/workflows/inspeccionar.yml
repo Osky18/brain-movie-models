@@ -30,6 +30,9 @@ jobs:
               for o in m.graph.output: print('  OUT', o.name, shp(o))
               ops = sorted(set(n.op_type for n in m.graph.node)); print('  ops', ops)
               try:
+                  import numpy as np, time
                   s = ort.InferenceSession(f, providers=['CPUExecutionProvider']); print('  ORT 1.20 CPU: OK')
+                  feed = {i.name: np.random.rand(*[d if isinstance(d, int) and d > 0 else 64 for d in i.shape]).astype(np.float32) * 0.1 for i in s.get_inputs()}
+                  t0 = time.time(); outs = s.run(None, feed); print('  RUN OK', round(time.time() - t0, 2), 's', [o.shape for o in outs], [float(o.mean()) for o in outs][:3])
               except Exception as e: print('  ORT ERROR', str(e)[:300])
           PY
