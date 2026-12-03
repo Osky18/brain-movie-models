@@ -21,7 +21,7 @@ jobs:
             [ -z "$url" ] && continue
             case "$url" in \#*) continue;; esac
             case "$nombre" in *[!A-Za-z0-9._-]*) echo "nombre inválido $nombre"; exit 1;; esac
-            curl -fsSL -o "$nombre" "$url"
+            if ! curl -fsSL -o "$nombre" "$url"; then echo "FALLÓ $url"; continue; fi
             ls -la "$nombre"
             gh release upload modelos-v1 "$nombre" --clobber -R ${{ github.repository }}
             rm -f "$nombre"

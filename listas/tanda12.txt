@@ -1,0 +1,5 @@
+https://huggingface.co/yuvraj108c/rife-onnx/resolve/main/rife49_ensemble_True_scale_1_sim.onnx rife49.onnx
+https://huggingface.co/TensorStack/RIFE/resolve/main/model.onnx rife_tensorstack.onnx
+https://huggingface.co/Acly/MobileSAM/resolve/main/mobile_sam_image_encoder.onnx mobilesam_encoder.onnx
+https://huggingface.co/Acly/MobileSAM/resolve/main/sam_mask_decoder_single.onnx mobilesam_decoder.onnx
+https://huggingface.co/Acly/MobileSAM/resolve/main/sam_mask_decoder_multi.onnx mobilesam_decoder_multi.onnx
