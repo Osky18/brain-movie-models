@@ -1,0 +1,28 @@
+name: Subir varios modelos
+# Baja una lista "url nombre" (una por línea, en el archivo listas/<lista>.txt) y la sube a modelos-v1.
+on:
+  workflow_dispatch:
+    inputs:
+      lista:
+        description: "Nombre de la lista (listas/<lista>.txt)"
+        required: true
+permissions:
+  contents: write
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          while read -r url nombre; do
+            [ -z "$url" ] && continue
+            case "$url" in \#*) continue;; esac
+            case "$nombre" in *[!A-Za-z0-9._-]*) echo "nombre inválido $nombre"; exit 1;; esac
+            curl -fsSL -o "$nombre" "$url"
+            ls -la "$nombre"
+            gh release upload modelos-v1 "$nombre" --clobber -R ${{ github.repository }}
+            rm -f "$nombre"
+          done < "listas/${{ inputs.lista }}.txt"

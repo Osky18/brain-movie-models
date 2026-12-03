@@ -1,0 +1,13 @@
+https://huggingface.co/onnx-community/whisper-small/resolve/main/onnx/encoder_model_quantized.onnx whisper_small_encoder_q.onnx
+https://huggingface.co/onnx-community/whisper-small/resolve/main/onnx/decoder_model_quantized.onnx whisper_small_decoder_q.onnx
+https://huggingface.co/onnx-community/whisper-base/resolve/main/onnx/encoder_model_quantized.onnx whisper_base_encoder_q.onnx
+https://huggingface.co/onnx-community/whisper-base/resolve/main/onnx/decoder_model_quantized.onnx whisper_base_decoder_q.onnx
+https://huggingface.co/onnx-community/whisper-small/resolve/main/vocab.json whisper_vocab.json
+https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_AR/daniela/high/es_AR-daniela-high.onnx piper_es_AR-daniela-high.onnx
+https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_AR/daniela/high/es_AR-daniela-high.onnx.json piper_es_AR-daniela-high.onnx.json
+https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_MX/claude/high/es_MX-claude-high.onnx piper_es_MX-claude-high.onnx
+https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_MX/claude/high/es_MX-claude-high.onnx.json piper_es_MX-claude-high.onnx.json
+https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_MX/ald/medium/es_MX-ald-medium.onnx piper_es_MX-ald-medium.onnx
+https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_MX/ald/medium/es_MX-ald-medium.onnx.json piper_es_MX-ald-medium.onnx.json
+https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/davefx/medium/es_ES-davefx-medium.onnx piper_es_ES-davefx-medium.onnx
+https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/davefx/medium/es_ES-davefx-medium.onnx.json piper_es_ES-davefx-medium.onnx.json
