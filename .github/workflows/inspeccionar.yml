@@ -1,0 +1,32 @@
+name: Inspeccionar modelos
+on:
+  workflow_dispatch:
+    inputs:
+      nombres:
+        description: "Archivos de modelos-v1 separados por coma"
+        required: true
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install onnx==1.17.0 onnxruntime==1.20.0
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in $(echo "${{ inputs.nombres }}" | tr ',' ' '); do
+            gh release download modelos-v1 -R ${{ github.repository }} -p "$n" -D m
+          done
+          python - <<'PY'
+          import onnx, glob, onnxruntime as ort
+          for f in sorted(glob.glob('m/*.onnx')):
+              m = onnx.load(f, load_external_data=False)
+              print('=====', f, 'opset', [ (o.domain, o.version) for o in m.opset_import])
+              def shp(t):
+                  return [d.dim_value if d.dim_value else d.dim_param for d in t.type.tensor_type.shape.dim], t.type.tensor_type.elem_type
+              for i in m.graph.input: print('  IN ', i.name, shp(i))
+              for o in m.graph.output: print('  OUT', o.name, shp(o))
+              ops = sorted(set(n.op_type for n in m.graph.node)); print('  ops', ops)
+              try:
+                  s = ort.InferenceSession(f, providers=['CPUExecutionProvider']); print('  ORT 1.20 CPU: OK')
+              except Exception as e: print('  ORT ERROR', str(e)[:300])
+          PY
